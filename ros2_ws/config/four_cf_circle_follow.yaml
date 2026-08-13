@@ -1,0 +1,88 @@
+# robots_lighthouse.yaml
+fileversion: 3
+
+robots:
+  cf10:
+    enabled: true
+    uri: radio://0/80/2M/E7E7E7E710
+    initial_position: [0.0, 0.0, 0.0]
+    type: cf21_lighthouse
+
+  cf11:
+    enabled: true
+    uri: radio://0/80/2M/E7E7E7E711
+    initial_position: [0.0, 0.0, 0.0]
+    type: cf21_lighthouse
+
+  cf12:
+    enabled: true
+    uri: radio://1/100/2M/E7E7E7E712
+    initial_position: [0.0, 0.0, 0.0]
+    type: cf21_lighthouse
+
+  cf13:
+    enabled: true
+    uri: radio://1/100/2M/E7E7E7E713
+    initial_position: [0.0, 0.0, 0.0]
+    type: cf21_lighthouse
+
+  cf14:
+    enabled: false
+    uri: radio://0/80/2M/E7E7E7E714
+    initial_position: [0.0, 0.0, 0.0]
+    type: cf21_lighthouse
+
+  cf15:
+    enabled: false
+    uri: radio://0/80/2M/E7E7E7E701
+    initial_position: [0.0, 0.0, 0.0]
+    type: cf21_lighthouse
+
+  cf16:
+    enabled: false
+    uri: radio://0/80/2M/E7E7E7E702
+    initial_position: [0.0, 0.0, 0.0]
+    type: cf21_lighthouse
+
+# Robot type profiles (templates). This is NOT a drone name.
+robot_types:
+  cf21_lighthouse:
+    # For Lighthouse-deck onboard positioning, do not run external mocap rigid-body tracking.
+    motion_capture:
+      tracking: "vendor"   # keep as vendor unless you use external mocap + rigid bodies
+
+    big_quad: false
+
+    battery:
+      voltage_warning: 3.8
+      voltage_critical: 3.7
+
+# Global defaults for all robots
+all:
+  firmware_logging:
+    enabled: true
+    default_topics:
+      pose:
+        frequency: 7   # start low for stability/debug; raise later (5–10) when stable
+      status:
+        frequency: 1
+      battery:
+        frequency: 1
+
+  firmware_params:
+    commander:
+      enHighLevel: 1       # REQUIRED for /takeoff, /go_to, /land services
+    stabilizer:
+      estimator: 2         # 2 = Kalman
+      controller: 1        # 1 = PID (usually more forgiving than Mellinger)
+
+    # If you moved base stations / changed setup and estimates are messy, you can
+    # temporarily enable this for ONE run, then comment it out again:
+    # kalman:
+    #   resetEstimation: 1
+
+  reference_frame: "world"
+
+  broadcasts:
+    num_repeats: 6
+    delay_between_repeats_ms: 2

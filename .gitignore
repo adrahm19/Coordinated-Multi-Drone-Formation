@@ -1,0 +1,40 @@
+# ROS 2 generated directories
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Python virtual environments
+venv/
+.venv/
+yolo-env/
+yolo_env/
+
+# IDE/editor files
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+ros2_ws/stream_out/
+
+# Crazyswarm2 external dependency
+ros2_ws/src/crazyswarm2/
+
+# Generated cache
+ros2_ws/cache/
+ros2_ws/src/formation_transition/formation_transition/cache/
+
+# Temporary/lock files
+~lock.*
+*~
+*.csv#

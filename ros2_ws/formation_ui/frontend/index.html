@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crazyflie Formation Control</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-bg"></div>
+
+  <header class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <p class="hero-tag">Halmstad University · Multi-Drone Formation THESIS Project</p>
+        <h1>Crazyflie Formation Control</h1>
+        <p class="hero-subtitle">
+          Web interface for selecting and switching between square, circle, and spiral formations
+          for Crazyflie Brushless drones.
+        </p>
+      </div>
+
+      <div class="hero-image">
+        <img src="assets/hh-logo.png" alt="Halmstad University Logo" />
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="control-card">
+      <h2>Formation Commands</h2>
+      <div class="buttons">
+        <button onclick="sendCommand('square')">Square</button>
+        <button onclick="sendCommand('circle')">Circle</button>
+        <button onclick="sendCommand('spiral')">Spiral</button>
+        <button onclick="sendCommand('fire_search')">Fire Detection</button>
+        <button onclick="sendCommand('idle')">Hover</button>
+        <button class="danger" onclick="sendCommand('land')">Land</button>
+      </div>
+    </section>
+
+    <section class="status-card">
+      <h2>Status</h2>
+      <div class="status-grid">
+        <p><strong>Mode:</strong> <span id="mode">-</span></p>
+        <p><strong>Phase:</strong> <span id="phase">-</span></p>
+        <p><strong>Pending Mode:</strong> <span id="pending_mode">-</span></p>
+        <p><strong>Ready for New Mode:</strong> <span id="ready_for_new_mode">-</span></p>
+        <p><strong>Target Bundle Ready:</strong> <span id="target_bundle_ready">-</span></p>
+        <p><strong>Active Drones:</strong> <span id="active_drones">-</span></p>
+        <p><strong>Available Drones:</strong> <span id="available_drones">-</span></p>
+      </div>
+    </section>
+
+    <section class="log-card">
+      <h2>Command Result</h2>
+      <pre id="result">No command sent yet.</pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Developed by Adrian Ahmadi &amp; Hadis Noori</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
