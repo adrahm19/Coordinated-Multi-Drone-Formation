@@ -38,3 +38,4 @@ ros2_ws/src/formation_transition/formation_transition/cache/
 ~lock.*
 *~
 *.csv#
+analysis/figures/fire_detection.MOV
